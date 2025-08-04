@@ -37,7 +37,7 @@ if (isset($_SESSION['user_id'])) {
     <!-- Login Form -->
     <div class="register-form">
       <h3>Welcome Back</h3>
-      <form action="login_process.php" method="POST">
+      <form action="process_login.php" method="POST">
         <div class="mb-3">
           <label class="form-label">Email or Username</label>
           <input type="text" name="email" class="form-control" required>

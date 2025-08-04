@@ -6,18 +6,121 @@ body {
   align-items: center;
   justify-content: center;
   text-align: center;
-  background: linear-gradient(135deg, #667eea, #764ba2);
-  transition: background-color 0.3s ease, color 0.3s ease;
+  background: linear-gradient(135deg, #667eea, #764ba2), url('https://www.transparenttextures.com/patterns/diamond-upholstery.png');
+  background-blend-mode: overlay;
+  background-size: cover;
+  background-repeat: repeat;
+  background-position: center;
+  transition: background 0.3s ease, color 0.3s ease;
   color: #f1f1f1;
 }
 
+body.light-mode {
+  background: linear-gradient(135deg, #667eea, #764ba2), url('https://www.transparenttextures.com/patterns/diamond-upholstery.png');
+  background-blend-mode: overlay;
+  background-size: cover;
+  background-repeat: repeat;
+  background-position: center;
+  color: #f1f1f1;
+}
+
+body.dark-mode {
+  background: linear-gradient(135deg, #121212, #2b2b45), url('https://www.transparenttextures.com/patterns/black-felt.png');
+  background-blend-mode: overlay;
+  background-size: cover;
+  background-repeat: repeat;
+  background-position: center;
+  color: #f1f1f1;
+}
+
+
+/* ---------- Theme Toggle ---------- */
 .theme-toggle {
   position: fixed;
   top: 20px;
   right: 30px;
-  z-index: 10;
+  z-index: 1000;
 }
 
+#theme-icon {
+  font-size: 1.2rem;
+  color: #fff;
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  z-index: 1001;
+}
+
+.theme-switch {
+  position: fixed;
+  top: 20px;
+  right: 30px;
+  z-index: 999;
+}
+
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 70px;
+  height: 34px;
+}
+
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.slider {
+  background-color: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(8px);
+  border: 2px solid rgba(255, 255, 255, 0.4);
+  border-radius: 34px;
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  transition: 0.4s;
+}
+
+.slider::before {
+  content: '🌞';
+  position: absolute;
+  height: 26px;
+  width: 26px;
+  left: 4px;
+  bottom: 4px;
+  background-color: #fff;
+  border-radius: 50%;
+  transition: 0.4s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+}
+
+input:checked + .slider {
+  background-color: rgba(0, 0, 0, 0.3);
+}
+
+input:checked + .slider::before {
+  transform: translateX(36px);
+  content: '🌜';
+}
+
+/* body.light-mode {
+  background-color: #f4f4f4;
+  color: #111;
+}
+
+body.dark-mode {
+  background-color: #1c1c1c;
+  color: #f9f9f9;
+} */
+
+/* ---------- Shared Elements ---------- */
 .logo-img {
   width: 80px;
   margin-bottom: 1rem;
@@ -26,6 +129,17 @@ body {
 .btn-custom {
   margin: 0 10px;
   min-width: 120px;
+  padding: 0.6rem 1.5rem;
+  border-radius: 30px;
+  font-size: 1rem;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  text-decoration: none;
+}
+
+.btn-custom:hover {
+  transform: scale(1.05);
+  opacity: 0.95;
 }
 
 /* ---------- Welcome Page ---------- */
@@ -80,7 +194,7 @@ body.dark-mode .glass-card {
   backdrop-filter: blur(20px);
   border-radius: 1.5rem;
   overflow: hidden;
-  box-shadow: 0 0 60px rgba(0,0,0,0.2);
+  box-shadow: 0 0 60px rgba(0, 0, 0, 0.2);
 }
 
 .register-info {
@@ -98,6 +212,14 @@ body.dark-mode .glass-card {
   background: rgba(255, 255, 255, 0.85);
   padding: 3rem;
   backdrop-filter: blur(20px);
+}
+
+.register-form label {
+  text-align: left;
+  display: block;
+  font-weight: 500;
+  margin-bottom: 0.25rem;
+  color: #333;
 }
 
 .register-form h3 {
@@ -120,62 +242,56 @@ body.dark-mode .glass-card {
   }
 }
 
-/* ---------- DARK MODE ---------- */
-body.dark-mode {
-  background: linear-gradient(135deg, #121212, #2b2b45);
-  color: #f5f5f5;
+/* ---------- Dashboard Styles ---------- */
+.dashboard-wrapper {
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 2rem;
+  background: linear-gradient(135deg, #667eea, #764ba2), url('https://www.transparenttextures.com/patterns/diamond-upholstery.png');
+  background-size: cover;
+  background-blend-mode: overlay;
+  background-repeat: repeat;
+  background-position: center;
 }
 
-body.dark-mode .register-info {
-  background: rgba(15, 15, 30, 0.95);
+body.dark-mode .dashboard-wrapper {
+  background: linear-gradient(135deg, #121212, #2b2b45), url('https://www.transparenttextures.com/patterns/black-felt.png');
+  background-size: cover;
+  background-blend-mode: overlay;
+  background-repeat: repeat;
+  background-position: center;
 }
 
-body.dark-mode .register-form,
-body.dark-mode .welcome-card {
-  background: rgba(28, 28, 40, 0.9);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  box-shadow: 0 0 10px rgba(255, 255, 255, 0.05);
+.dashboard-card {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 2rem;
+  padding: 4rem 3rem;
+  text-align: center;
+  backdrop-filter: blur(18px);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.25);
+  color: white;
+  max-width: 700px;
+  width: 100%;
 }
 
-body.dark-mode .form-control {
-  background-color: #1c1c2c;
-  color: #fff;
-  border-color: #444;
+.dashboard-card h1 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
 }
 
-body.dark-mode .form-control:focus {
-  background-color: #1c1c2c;
-  border-color: #5a67d8;
+.dashboard-card p {
+  font-size: 1.2rem;
+  margin-bottom: 2.5rem;
 }
 
-body.dark-mode .btn-primary {
-  background-color: #5a67d8;
-  border-color: #5a67d8;
-}
-
-body.dark-mode .btn-outline-light {
-  border-color: #667eea;
-  color: #fff;
-}
-
-body.dark-mode .btn-outline-light:hover {
-  background-color: #667eea;
-  color: #fff;
-}
-
-body.dark-mode .form-label,
-body.dark-mode .text-dark,
-body.dark-mode p,
-body.dark-mode h1,
-body.dark-mode h2,
-body.dark-mode h3 {
-  color: #f1f1f1 !important;
-}
-
-body.dark-mode a {
-  color: #a0c4ff;
-}
-
-body.dark-mode a:hover {
-  color: #c2e9fb;
+.btn-custom-lg {
+  font-size: 1rem;
+  padding: 0.85rem 2.2rem;
+  border-radius: 50px;
+  margin: 0.5rem;
+  min-width: 180px;
 }
