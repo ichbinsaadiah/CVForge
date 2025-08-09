@@ -35,6 +35,7 @@ if (!isset($_SESSION['user_id'])) {
         <a href="create_resume.php" class="btn btn-primary btn-custom-lg">📄 Create Resume</a>
         <a href="create_portfolio.php" class="btn btn-outline-light btn-custom-lg">🌐 Build Portfolio</a>
       </div>
+      <a href="logout.php" class="btn btn-danger btn-custom-lg mt-3">🚪 Logout</a>
     </div>
   </div>
 
